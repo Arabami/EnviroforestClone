@@ -1,0 +1,129 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+.navbar {
+  width: 100%;
+  position: fixed;
+  top: 0;
+  background: #ffffff;
+  z-index: 999;
+  box-shadow: 0 3px 12px rgba(94, 197, 71, 0.08);
+  padding: 12px 0;
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* LOGO STACK */
+.logo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  text-decoration: none;
+}
+
+.logo img {
+  width: 70px;
+  height: auto;
+}
+
+.logo span {
+  font-size: 22px;
+  font-weight: 700;
+  color: #0c742d;
+}
+
+/* MENU */
+.nav-menu {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.nav-menu a,
+.nav-menu span {
+  text-decoration: none;
+  color: #333;
+  transition: .2s;
+}
+
+.nav-menu li:hover a,
+.nav-menu li:hover span {
+  color: #276926;
+}
+
+/* BUTTON */
+.contact-btn {
+  padding: 10px 20px;
+  background: #276926;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: .25s;
+}
+
+.contact-btn:hover {
+  background: #204e20;
+}
+
+/* HAMBURGER */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.hamburger span {
+  width: 25px;
+  height: 3px;
+  background: #333;
+}
+
+/* =============== MOBILE =============== */
+@media (max-width: 768px) {
+  .hamburger {
+    display: flex;
+  }
+  .nav-menu {
+    position: fixed;
+    top: 70px;
+    right: 0;
+    width: 70%;
+    height: 100vh;
+    flex-direction: column;
+    background: #fff;
+    padding: 40px 25px;
+    gap: 20px;
+    transform: translateX(100%);
+    transition: .3s ease;
+    box-shadow: -2px 0 10px rgba(0,0,0,0.15);
+  }
+  .nav-menu.active {
+    transform: translateX(0);
+  }
+  .contact-btn {
+    width: 100%;
+  }
+  .logo img {
+    width: 55px;
+  }
+  .logo span {
+    font-size: 18px;
+  }
+}
