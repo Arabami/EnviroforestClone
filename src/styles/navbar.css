@@ -1,4 +1,4 @@
-/* RESET */
+/* ===== RESET DASAR ===== */
 * {
   margin: 0;
   padding: 0;
@@ -10,33 +10,24 @@
   width: 100%;
   position: fixed;
   top: 0;
-  background: #ffffff;
   z-index: 999;
+  background: #ffffff;
   box-shadow: 0 3px 12px rgba(94, 197, 71, 0.08);
-  padding: 12px 0;
+  padding: 16px 0;
 }
 
-.nav-container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 26px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-/* LOGO STACK */
 .logo {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  flex-direction: column;   /* stack ke atas-bawah */
+  align-items: flex-start;  /* biar text nempel kiri */
   gap: 4px;
   text-decoration: none;
 }
 
 .logo img {
-  width: 70px;
+  width: 80px;
   height: auto;
+  padding-left: 45px;
 }
 
 .logo span {
@@ -45,11 +36,47 @@
   color: #0c742d;
 }
 
-/* MENU */
-.nav-menu {
+.nav-container {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
   display: flex;
+  align-items: center;
+  gap: 50px;
+  justify-content: flex-start; /* NEW → dorong seluruh isi ke kiri */
+  padding-left: -40px; /* NEW → kasih jarak dari tepi */
+}
+
+
+
+.logo {
+  flex-shrink: 0; /* biar tidak terdorong */
+  margin-right: 0;
+}
+
+.nav-menu {
+  flex: 1;  /* beri ruang agar menu bisa melebar */
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
   gap: 32px;
   list-style: none;
+  white-space: nowrap; /* cegah turun ke bawah */
+}
+
+
+.contact-btn {
+  margin-left: auto; /* dorong ke kanan */
+  flex: 0;
+}
+
+
+.nav-menu li {
+  position: relative;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
   align-items: center;
   white-space: nowrap;
 }
@@ -58,22 +85,68 @@
 .nav-menu span {
   text-decoration: none;
   color: #333;
-  transition: .2s;
+  transition: .2s ease;
 }
 
+/* underline hover */
 .nav-menu li:hover a,
 .nav-menu li:hover span {
   color: #276926;
 }
 
-/* BUTTON */
+/* ===== ARROW (▼) ===== */
+.has-dropdown .arrow {
+  border: solid #444;
+  border-width: 0 2px 2px 0;
+  padding: 3px;
+  margin-left: 6px;
+  transform: rotate(45deg);
+  transition: .2s;
+}
+
+.has-dropdown:hover .arrow {
+  border-color: #276926;
+}
+
+/* ===== DROPDOWN ===== */
+.dropdown-menu {
+  position: absolute;
+  top: 38px;
+  left: 0;
+  width: 200px;
+  background: white;
+  border-radius: 8px;
+  padding: 10px 0;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+  animation: fadeIn .22s ease;
+}
+
+.dropdown-menu li {
+  padding: 10px 16px;
+  width: 100%;
+  display: block;
+}
+
+.dropdown-menu li:hover {
+  background: #edf7ed;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== CONTACT BUTTON ===== */
 .contact-btn {
-  padding: 10px 20px;
+  flex: 1;
+  max-width: 130px;
+  padding: 10px 18px;
+  border-radius: 0px;
+  border: none;
   background: #276926;
   color: white;
-  border: none;
-  cursor: pointer;
   font-weight: 600;
+  cursor: pointer;
   transition: .25s;
 }
 
@@ -81,7 +154,7 @@
   background: #204e20;
 }
 
-/* HAMBURGER */
+/* ===== HAMBURGER ===== */
 .hamburger {
   display: none;
   flex-direction: column;
@@ -95,35 +168,81 @@
   background: #333;
 }
 
-/* =============== MOBILE =============== */
+
+/* ===== MOBILE ===== */
 @media (max-width: 768px) {
+
+  /* Show Hamburger */
   .hamburger {
     display: flex;
   }
+
   .nav-menu {
-    position: fixed;
+    position: absolute;
     top: 70px;
     right: 0;
-    width: 70%;
-    height: 100vh;
+    width: 65%;
     flex-direction: column;
+    justify-content: start;
+    align-items: start;
     background: #fff;
-    padding: 40px 25px;
-    gap: 20px;
-    transform: translateX(100%);
-    transition: .3s ease;
+    padding: 30px 25px;
+    gap: 18px;
+    height: auto;
     box-shadow: -2px 0 10px rgba(0,0,0,0.15);
+    transform: translateX(100%);
+    transition: .3s ease-in-out;
   }
+
   .nav-menu.active {
     transform: translateX(0);
   }
+
+  /* dropdown style mobile */
+  .dropdown-menu {
+    position: relative;
+    top: 0;
+    width: 100%;
+    box-shadow: none;
+    border-radius: 0;
+    padding-left: 10px;
+  }
+
   .contact-btn {
     width: 100%;
-  }
-  .logo img {
-    width: 55px;
-  }
-  .logo span {
-    font-size: 18px;
+    max-width: none;
   }
 }
+/* ====== RESPONSIVE FIX UTAMA ====== */
+@media (max-width: 768px) {
+  .logo img {
+    width: 55px;          /* shrink biar gak nutup navbar */
+    padding-left: 20px;   /* lebih kecil */
+  }
+
+  .logo span {
+    font-size: 18px; 
+  }
+
+  .nav-container {
+    padding: 0 20px;      /* biar gak mentok kiri */
+    gap: 20px;
+  }
+
+  .navbar {
+    padding: 10px 0;
+  }
+}
+
+/* ====== EXTRA RESPONSIVE <= 480px ====== */
+@media (max-width: 480px) {
+  .logo img {
+    width: 48px;
+    padding-left: 10px;
+  }
+
+  .logo span {
+    font-size: 16px;
+  }
+}
+
